@@ -1,0 +1,61 @@
+{
+  "name": "frontend",
+  "private": true,
+  "version": "1.0.0",
+
+  "description": "Aplicación de escritorio BarberShop",
+  "author": "Tu Nombre",
+
+  "scripts": {
+    "dev": "vite",
+    "electron:dev": "set VITE_ELECTRON=1&& vite",
+    "build:web": "vite build",
+    "build:electron": "electron-builder --win",
+    "pack": "npm run build:web && npm run build:electron",
+    "lint": "eslint .",
+    "preview": "vite preview"
+  },
+
+  "dependencies": {
+    "@electron/remote": "^2.1.2",
+    "axios": "^1.10.0",
+    "bootstrap": "^5.3.7",
+    "firebase": "^11.7.1",
+    "react": "^19.1.0",
+    "react-bootstrap": "^2.10.10",
+    "react-dom": "^19.1.0",
+    "react-router-dom": "^7.6.0"
+  },
+
+  "devDependencies": {
+    "@eslint/js": "^9.25.0",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@vitejs/plugin-react": "^4.5.2",
+    "electron": "^36.5.0",
+    "electron-builder": "^26.0.12",
+    "eslint": "^9.25.0",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-plugin-react-refresh": "^0.4.19",
+    "globals": "^16.0.0",
+    "vite": "^6.3.5",
+    "vite-plugin-electron": "^0.29.0"
+  },
+
+  "main": "electron/main.js",
+
+  "build": {
+    "appId": "com.ejemplo.barbershop",
+    "productName": "BarberShop",
+    "asar": true,
+    "files": [
+      "dist/**",
+      "electron/**"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "public/logo_2.ico",
+      "signAndEditExecutable": false
+    }
+  }
+}
